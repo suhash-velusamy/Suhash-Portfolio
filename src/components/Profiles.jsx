@@ -4,8 +4,8 @@ import { SiLeetcode } from 'react-icons/si';
 import profilesData from '../data/profiles.json';
 
 
-const GITHUB_USERNAME = 'SUHASHVELU';
-const LEETCODE_USERNAME = 'SUHASH_03';
+const GITHUB_USERNAME = 'suhash-velusamy';
+const LEETCODE_USERNAME = 'suhashvelusamy';
 
 const Profiles = ({ githubData: propGithubData, leetcodeStats: propLeetcodeStats }) => {
     const [localGithubData, setLocalGithubData] = useState({ repos: [], stats: null });

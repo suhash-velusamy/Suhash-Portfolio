@@ -26,7 +26,7 @@ const SocialStrip = () => {
                 </a>
 
                 <a
-                    href="https://github.com/SUHASHVELU"
+                    href="https://github.com/suhash-velusamy"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-[#1a1a1a] text-white w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center hover:bg-black transition-colors"
@@ -35,7 +35,7 @@ const SocialStrip = () => {
                 </a>
 
                 <a
-                    href="https://leetcode.com/u/SUHASH_03/"
+                    href="https://www.leetcode.com/suhashvelusamy"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-[#1a1a1a] text-white w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center hover:bg-black transition-colors"

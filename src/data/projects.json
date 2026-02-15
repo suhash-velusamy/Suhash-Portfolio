@@ -17,7 +17,7 @@
             "description": "Web application for posting and sharing skills with secure authentication and file uploads.",
             "category": "Web Application",
             "image": "",
-            "githubLink": "https://github.com/SUHASHVELU/Skill_Sharing_Platform_",
+            "githubLink": "https://github.com/suhash-velusamy/Skill_Sharing_Platform_",
             "demoLink": "#",
             "techStack": "HTML, CSS, JavaScript, Node.js, Express.js, MongoDB, JWT, Bcrypt, Multer"
         },
