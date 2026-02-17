@@ -35,7 +35,7 @@ const SocialStrip = () => {
                 </a>
 
                 <a
-                    href="https://www.leetcode.com/suhashvelusamy"
+                    href="https://leetcode.com/u/suhashvelusamy/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-[#1a1a1a] text-white w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center hover:bg-black transition-colors"

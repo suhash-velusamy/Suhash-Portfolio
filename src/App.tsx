@@ -11,8 +11,8 @@ import Loader from './components/Loader';
 import SocialStrip from './components/SocialStrip';
 import Resume from './components/Resume';
 
-const GITHUB_USERNAME = 'SUHASHVELU';
-const LEETCODE_USERNAME = 'SUHASH_03';
+const GITHUB_USERNAME = 'suhash-velusamy';
+const LEETCODE_USERNAME = 'suhashvelusamy';
 
 function App() {
     const [loading, setLoading] = useState(true);

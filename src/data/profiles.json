@@ -3,14 +3,13 @@
     "profiles": [
         {
             "name": "GitHub",
-    
             "url": "https://github.com/suhash-velusamy",
             "subtitle": "View My Code",
             "icon": "FaGithub"
         },
         {
             "name": "LeetCode",
-            "url": "https://www.leetcode.com/suhashvelusamy",
+            "url": "https://leetcode.com/u/suhashvelusamy/",
             "subtitle": "Problem Solving",
             "icon": "SiLeetcode"
         }
