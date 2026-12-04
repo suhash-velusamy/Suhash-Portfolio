@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaGithub, FaGitAlt, FaNodeJs, FaJava } from 'react-icons/fa';
-import { SiExpress, SiSpringboot, SiC, SiPostman, SiNetlify, SiVercel, SiRender, SiMongodb, SiMysql } from 'react-icons/si';
+import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaGithub, FaGitAlt, FaNodeJs, FaJava, FaPython } from 'react-icons/fa';
+import { SiExpress, SiSpringboot, SiC, SiPostman, SiNetlify, SiVercel, SiRender, SiMongodb, SiMysql, SiTypescript, SiTailwindcss, SiFlask, SiSocketdotio, SiTensorflow, SiKeras, SiOpencv, SiNumpy, SiPandas } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 import { TbApi } from 'react-icons/tb';
 import techStackData from '../data/techstack.json';
@@ -15,6 +15,7 @@ const iconMap = {
     FaGitAlt,
     FaNodeJs,
     FaJava,
+    FaPython,
     SiExpress,
     SiSpringboot,
     SiC,
@@ -24,6 +25,15 @@ const iconMap = {
     SiRender,
     SiMongodb,
     SiMysql,
+    SiTypescript,
+    SiTailwindcss,
+    SiFlask,
+    SiSocketdotio,
+    SiTensorflow,
+    SiKeras,
+    SiOpencv,
+    SiNumpy,
+    SiPandas,
     VscVscode,
     TbApi
 };

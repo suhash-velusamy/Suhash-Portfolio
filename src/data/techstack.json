@@ -6,6 +6,14 @@
             "icon": "FaReact"
         },
         {
+            "name": "TypeScript",
+            "icon": "SiTypescript"
+        },
+        {
+            "name": "Tailwind CSS",
+            "icon": "SiTailwindcss"
+        },
+        {
             "name": "ExpressJS",
             "icon": "SiExpress"
         },
@@ -26,6 +34,10 @@
             "icon": "FaJava"
         },
         {
+            "name": "Python",
+            "icon": "FaPython"
+        },
+        {
             "name": "HTML",
             "icon": "FaHtml5"
         },
@@ -36,6 +48,34 @@
         {
             "name": "JavaScript",
             "icon": "FaJs"
+        },
+        {
+            "name": "Flask",
+            "icon": "SiFlask"
+        },
+        {
+            "name": "Socket.IO",
+            "icon": "SiSocketdotio"
+        },
+        {
+            "name": "TensorFlow",
+            "icon": "SiTensorflow"
+        },
+        {
+            "name": "Keras",
+            "icon": "SiKeras"
+        },
+        {
+            "name": "OpenCV",
+            "icon": "SiOpencv"
+        },
+        {
+            "name": "NumPy",
+            "icon": "SiNumpy"
+        },
+        {
+            "name": "Pandas",
+            "icon": "SiPandas"
         },
         {
             "name": "VS Code",

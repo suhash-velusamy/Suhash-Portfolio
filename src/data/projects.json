@@ -3,6 +3,17 @@
     "projects": [
         {
             "id": 1,
+            "title": "LifeSync",
+            "date": "Jun - Aug, 2026",
+            "description": "Built an all-in-one web platform integrating habit tracking, task management, focus timers, journaling, and goal planning into a unified interface for improving personal productivity and lifestyle management.",
+            "category": "Web Application",
+            "image": "",
+            "githubLink": "#",
+            "demoLink": "https://habit-tracker-tnpz.onrender.com/",
+            "techStack": "ReactJs, TypeScript, Tailwind CSS, NodeJS, ExpressJS, MongoDB"
+        },
+        {
+            "id": 2,
             "title": "Mini_eBuy",
             "date": "Oct - Nov, 2026",
             "description": "Developed a web-based college marketplace where students can buy and sell used products through timed auctions, featuring real-time bidding, automatic bid management, live notifications, and an AI-powered shopping assistant.",
@@ -13,7 +24,29 @@
             "techStack": "React.js, Node.js, Express.js, MongoDB, Socket.IO, Tailwind CSS, Claude AI"
         },
         {
-            "id": 2,
+            "id": 3,
+            "title": "Perisense",
+            "date": "Feb - May, 2025",
+            "description": "IoT-based solution to monitor temperature and humidity of perishable goods during storage and transport. Includes a React Native app for live tracking, alerts, and dashboards to improve supply chain efficiency.",
+            "category": "IoT Project",
+            "image": "",
+            "githubLink": "https://github.com/suhashvelu/Perisense_Niral.git",
+            "demoLink": "#",
+            "techStack": "ESP8266, Sensors (DHT11, MQ-135, GPS), React Native"
+        },
+        {
+            "id": 4,
+            "title": "Drowsiness",
+            "date": "Jun - Sep, 2024",
+            "description": "A real-time driver monitoring system combining facial landmark tracking and Eye Aspect Ratio analysis with an InceptionV3-LSTM deep learning pipeline to detect drowsiness from temporal video sequences and trigger safety alerts.",
+            "category": "AI / Computer Vision",
+            "image": "",
+            "githubLink": "#",
+            "demoLink": "https://tinyurl.com/Drowsyy",
+            "techStack": "Python, OpenCV, MediaPipe, TensorFlow, Keras, InceptionV3, LSTM, NumPy, Pandas"
+        },
+        {
+            "id": 5,
             "title": "LAN Connect",
             "date": "Aug - Sep, 2025",
             "description": "Developed a real-time group chat application that enables multiple devices on the same local network to communicate instantly, featuring username validation, live messaging, online user tracking, and join/leave notifications.",
@@ -24,7 +57,7 @@
             "techStack": "Python, Flask, Flask-SocketIO, HTML, CSS, JavaScript"
         },
         {
-            "id": 3,
+            "id": 6,
             "title": "CPU Scheduling Simulator",
             "date": "Feb - Mar, 2025",
             "description": "Developed a web-based CPU Scheduling Simulator implementing FCFS, SJF, SRTF, Priority, and Round Robin algorithms with Gantt chart visualization, process tracking, performance metrics, and algorithm comparison.",
@@ -33,17 +66,6 @@
             "githubLink": "#",
             "demoLink": "https://suhash-velusamy.github.io/-CPU-SCHEDULING/",
             "techStack": "Python, Flask, HTML, CSS, JavaScript, Chart.js"
-        },
-        {
-            "id": 4,
-            "title": "Perisense",
-            "date": "Mar - Aug, 2025",
-            "description": "IoT-based solution to monitor temperature and humidity of perishable goods during storage and transport. Includes a React Native app for live tracking, alerts, and dashboards to improve supply chain efficiency.",
-            "category": "IoT Project",
-            "image": "",
-            "githubLink": "https://github.com/suhashvelu/Perisense_Niral.git",
-            "demoLink": "#",
-            "techStack": "ESP8266, Sensors (DHT11, MQ-135, GPS), React Native"
         }
     ]
 }
