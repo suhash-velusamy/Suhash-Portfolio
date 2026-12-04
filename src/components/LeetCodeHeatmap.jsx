@@ -1,109 +1,75 @@
 import { useState, useEffect } from 'react';
+import { fetchLeetCodeProfile } from '../utils/leetcode';
 
-const LeetCodeHeatmap = ({ username }) => {
-    const [calendar, setCalendar] = useState(null);
-    const [loading, setLoading] = useState(true);
+const LeetCodeHeatmap = ({ username, submissionCalendar = null }) => {
+    const [calendar, setCalendar] = useState(submissionCalendar);
+    const [loading, setLoading] = useState(!submissionCalendar);
     const [error, setError] = useState(false);
 
     useEffect(() => {
+        if (submissionCalendar) {
+            setCalendar(submissionCalendar);
+            setLoading(false);
+            setError(false);
+            return;
+        }
+
+        let cancelled = false;
         const fetchData = async () => {
-            try {
-                // Try the primary API first
-                // Using a proxy or direct API that supports CORS is often needed. 
-                // alfa-leetcode-api is a popular open source instance.
-                const response = await fetch(`https://alfa-leetcode-api.onrender.com/${username}/calendar`);
+            const profile = await fetchLeetCodeProfile(username);
+            if (cancelled) return;
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch data');
-                }
-
-                const data = await response.json();
-                // The API usually returns submissionCalendar as a stringified JSON
-                const parsedCalendar = typeof data.submissionCalendar === 'string'
-                    ? JSON.parse(data.submissionCalendar)
-                    : data.submissionCalendar;
-
-                setCalendar(parsedCalendar);
+            if (profile && profile.submissionCalendar) {
+                setCalendar(profile.submissionCalendar);
                 setLoading(false);
-            } catch (err) {
-                console.error("LeetCode Heatmap Error:", err);
+            } else {
                 setError(true);
                 setLoading(false);
             }
         };
 
         fetchData();
-    }, [username]);
+        return () => {
+            cancelled = true;
+        };
+    }, [username, submissionCalendar]);
 
-    if (error || loading) {
-        // Fallback or Loading state: preserve the original image look or show a minimal loader
-        // For now, if error, we show the static image fallback provided in the original Profiles.jsx
-        // If loading, we could show a skeleton, but to avoid flicker let's just show nothing or a specific loader.
-        // The parent component handles the "loading" state for the whole section, but here we are async.
-        // Let's fallback to the image on error, and show a small loader text or similar while loading.
-        if (loading) return <div className="h-32 bg-gray-50 flex items-center justify-center text-xs opacity-50">Loading Heatmap...</div>;
+    if (loading) {
+        return <div className="h-32 bg-gray-50 flex items-center justify-center text-xs opacity-50">Loading Heatmap...</div>;
+    }
 
+    if (error || !calendar) {
         return (
-            <img
-                src={`https://leetcard.jacoblin.cool/${username}?theme=light&ext=heatmap`}
-                alt="LeetCode Heatmap"
-                className="w-full"
-            />
+            <div className="h-32 bg-gray-50 flex items-center justify-center text-xs opacity-60">
+                Heatmap temporarily unavailable — click View Profile to open LeetCode.
+            </div>
         );
     }
 
-    // Process data for the heatmap
-    // We want the last year (52 weeks)
-    const today = new Date();
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(today.getFullYear() - 1);
+    // Build last 52 weeks in UTC so keys match LeetCode's UTC midnight timestamps
+    const now = new Date();
+    const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const oneYearAgo = new Date(Date.UTC(now.getUTCFullYear() - 1, now.getUTCMonth(), now.getUTCDate()));
 
-    // Normalize dates to midnight to avoid timezone issues causing offsets
-    today.setHours(0, 0, 0, 0);
-    oneYearAgo.setHours(0, 0, 0, 0);
+    // Align to the previous Sunday (UTC)
+    const dayOfWeek = oneYearAgo.getUTCDay();
+    const currentDate = new Date(oneYearAgo);
+    currentDate.setUTCDate(currentDate.getUTCDate() - dayOfWeek);
 
-    // Generate all days in the range
     const dates = [];
-    let currentDate = new Date(oneYearAgo);
-
-    // Align to the previous Sunday to ensure the grid starts correctly (7 rows)
-    const dayOfWeek = currentDate.getDay(); // 0 is Sunday
-    currentDate.setDate(currentDate.getDate() - dayOfWeek);
-
     while (currentDate <= today) {
         dates.push(new Date(currentDate));
-        currentDate.setDate(currentDate.getDate() + 1);
+        currentDate.setUTCDate(currentDate.getUTCDate() + 1);
     }
 
-    // Prepare Grid Data
-    // We need 7 rows (Sun-Sat) and N columns
     const weeks = [];
     let currentWeek = [];
 
-    dates.forEach(date => {
-        // Timestamp for lookup (seconds)
-        // Note: LeetCode timestamps are usually in seconds
-        // But we need to check if the exact day boundaries match.
-        // The API keys are seconds. We need to check if ANY timestamp in the calendar falls on this day.
-        // Actually, the API keys are the timestamp of the submission.
-        // So we sum up counts for that day.
-
-        // Simpler approach: Check if entry exists for this specific day (UTC vs Local might be tricky).
-        // Standard practice: convert API timestamps to Date, check if string representation matches.
-
-        const dateStr = date.toISOString().split('T')[0]; // YYYY-MM-DD
-        let count = 0;
-
-        // Inefficient but simple loop for the map (calendar is usually small ~365 entries max)
-        // Optimization: Convert calendar keys to 'YYYY-MM-DD' map once.
-        // Doing strictly inside render for now as it is cheap enough.
-    });
-
-    // RE-OPTIMIZATION: Create a map of "YYYY-MM-DD" -> count
+    // Create a map of "YYYY-MM-DD" -> count
     const countMap = {};
     if (calendar) {
         Object.keys(calendar).forEach(ts => {
-            const date = new Date(parseInt(ts) * 1000); // ts is in seconds
+            const date = new Date(parseInt(ts, 10) * 1000);
             const dateKey = date.toISOString().split('T')[0];
             countMap[dateKey] = (countMap[dateKey] || 0) + calendar[ts];
         });
@@ -139,9 +105,9 @@ const LeetCodeHeatmap = ({ username }) => {
     weeks.forEach((week, index) => {
         const firstDay = week[0].date;
         // If it's the first week or the month changed from the previous week's first day
-        if (index === 0 || week[0].date.getMonth() !== weeks[index - 1][0].date.getMonth()) {
+        if (index === 0 || week[0].date.getUTCMonth() !== weeks[index - 1][0].date.getUTCMonth()) {
             monthLabels.push({
-                month: firstDay.toLocaleString('default', { month: 'short' }),
+                month: firstDay.toLocaleString('default', { month: 'short', timeZone: 'UTC' }),
                 index: index // Column index
             });
         }

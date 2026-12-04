@@ -86,23 +86,30 @@ const Projects = () => {
                                         {/* Content Area */}
                                         <div className="p-8 flex flex-col flex-grow relative h-full">
                                             <div className="mb-6">
-                                                <span className="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-3 block font-['Clash_Display']">
-                                                    {project.category}
-                                                </span>
+                                                <div className="flex items-center justify-between gap-2 mb-3">
+                                                    <span className="text-xs font-bold uppercase tracking-widest text-neutral-500 font-['Clash_Display']">
+                                                        {project.category}
+                                                    </span>
+                                                    {project.date && (
+                                                        <span className="text-xs font-medium text-neutral-400 font-['Clash_Display'] shrink-0">
+                                                            {project.date}
+                                                        </span>
+                                                    )}
+                                                </div>
                                                 <h3 className="text-3xl font-bold leading-tight font-['Clash_Display'] group-hover:text-black/80 transition-colors mb-2">
                                                     {project.title}
                                                 </h3>
                                                 <div className="h-0.5 w-12 bg-black/10 group-hover:w-full transition-all duration-500 ease-out"></div>
                                             </div>
 
-                                            <p className="text-neutral-600 text-sm leading-relaxed mb-8 line-clamp-4 flex-grow">
+                                            <p className="text-neutral-600 text-sm leading-relaxed mb-8 flex-grow">
                                                 {project.description}
                                             </p>
 
                                             <div className="mt-auto flex flex-col gap-6">
                                                 {project.techStack && (
                                                     <div className="flex flex-wrap gap-2">
-                                                        {project.techStack.split(',').map((tech, index) => (
+                                                        {project.techStack.split(/,\s*(?![^()]*\))/).map((tech, index) => (
                                                             <span
                                                                 key={index}
                                                                 className="text-[10px] font-semibold uppercase tracking-wider px-2 py-1 bg-neutral-100 rounded-md text-neutral-600 border border-neutral-200"

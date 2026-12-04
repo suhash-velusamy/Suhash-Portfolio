@@ -3,43 +3,47 @@
     "projects": [
         {
             "id": 1,
-            "title": "TourMate – Smart Travel Assistance System",
-            "description": "A React-based travel assistant using OpenStreetMap and OpenWeather API for trip planning.",
+            "title": "Mini_eBuy",
+            "date": "Oct - Nov, 2026",
+            "description": "Developed a web-based college marketplace where students can buy and sell used products through timed auctions, featuring real-time bidding, automatic bid management, live notifications, and an AI-powered shopping assistant.",
             "category": "Web Application",
-            "image": "/Projects/tourmate.png",
-            "githubLink": "#",
-            "demoLink": "https://tour-mate-wazz.vercel.app/",
-            "techStack": "React, Node.js, Express.js, MongoDB, OpenWeather API"
+            "image": "",
+            "githubLink": "https://github.com/suhash-velusamy/mini_eBuy",
+            "demoLink": "#",
+            "techStack": "React.js, Node.js, Express.js, MongoDB, Socket.IO, Tailwind CSS, Claude AI"
         },
         {
             "id": 2,
-            "title": "Skill Sharing Platform",
-            "description": "Web application for posting and sharing skills with secure authentication and file uploads.",
+            "title": "LAN Connect",
+            "date": "Aug - Sep, 2025",
+            "description": "Developed a real-time group chat application that enables multiple devices on the same local network to communicate instantly, featuring username validation, live messaging, online user tracking, and join/leave notifications.",
             "category": "Web Application",
             "image": "",
-            "githubLink": "https://github.com/suhash-velusamy/Skill_Sharing_Platform_",
+            "githubLink": "https://github.com/suhash-velusamy/LAN-Connect.git",
             "demoLink": "#",
-            "techStack": "HTML, CSS, JavaScript, Node.js, Express.js, MongoDB, JWT, Bcrypt, Multer"
+            "techStack": "Python, Flask, Flask-SocketIO, HTML, CSS, JavaScript"
         },
         {
             "id": 3,
-            "title": "Perishable Goods Monitoring System",
-            "description": "IoT-enabled solution to monitor temperature and humidity of perishable goods.",
-            "category": "IoT Project",
+            "title": "CPU Scheduling Simulator",
+            "date": "Feb - Mar, 2025",
+            "description": "Developed a web-based CPU Scheduling Simulator implementing FCFS, SJF, SRTF, Priority, and Round Robin algorithms with Gantt chart visualization, process tracking, performance metrics, and algorithm comparison.",
+            "category": "Web Application",
             "image": "",
             "githubLink": "#",
-            "demoLink": "#",
-            "techStack": "ESP8266, Sensors, React Native"
+            "demoLink": "https://suhash-velusamy.github.io/-CPU-SCHEDULING/",
+            "techStack": "Python, Flask, HTML, CSS, JavaScript, Chart.js"
         },
         {
             "id": 4,
-            "title": "AI Based Sales Prediction Model",
-            "description": "Sales prediction model using AI and Machine Learning.",
-            "category": "Machine Learning Project",
+            "title": "Perisense",
+            "date": "Mar - Aug, 2025",
+            "description": "IoT-based solution to monitor temperature and humidity of perishable goods during storage and transport. Includes a React Native app for live tracking, alerts, and dashboards to improve supply chain efficiency.",
+            "category": "IoT Project",
             "image": "",
-            "githubLink": "#",
+            "githubLink": "https://github.com/suhashvelu/Perisense_Niral.git",
             "demoLink": "#",
-            "techStack": "Python, Machine Learning, AI"
+            "techStack": "ESP8266, Sensors (DHT11, MQ-135, GPS), React Native"
         }
     ]
 }

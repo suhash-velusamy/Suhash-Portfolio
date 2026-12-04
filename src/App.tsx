@@ -10,14 +10,24 @@ import Footer from './components/Footer';
 import Loader from './components/Loader';
 import SocialStrip from './components/SocialStrip';
 import Resume from './components/Resume';
+import { fetchLeetCodeProfile } from './utils/leetcode';
 
 const GITHUB_USERNAME = 'suhash-velusamy';
 const LEETCODE_USERNAME = 'suhashvelusamy';
 
+interface LeetCodeStats {
+    totalSolved: number;
+    easySolved: number;
+    mediumSolved: number;
+    hardSolved: number;
+    ranking: number | string;
+    submissionCalendar: Record<string, number> | null;
+}
+
 function App() {
     const [loading, setLoading] = useState(true);
     const [githubData, setGithubData] = useState<any>(null);
-    const [leetcodeStats, setLeetcodeStats] = useState(null);
+    const [leetcodeStats, setLeetcodeStats] = useState<LeetCodeStats | null>(null);
 
     useEffect(() => {
         const lenis = new Lenis({
@@ -78,30 +88,34 @@ function App() {
                 const githubPromise = Promise.all([
                     fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`).then(r => r.json()),
                     fetch(`https://api.github.com/users/${GITHUB_USERNAME}`).then(r => r.json())
-                ]).then(([repos, user]) => {
-                    const topRepos = repos
-                        .sort((a: any, b: any) => b.stargazers_count - a.stargazers_count)
-                        .slice(0, 6);
+                ])
+                    .then(([repos, user]) => {
+                        if (Array.isArray(repos)) {
+                            const topRepos = repos
+                                .sort((a: any, b: any) => b.stargazers_count - a.stargazers_count)
+                                .slice(0, 6);
 
-                    setGithubData({ repos: topRepos, stats: user });
-                });
+                            setGithubData({ repos: topRepos, stats: user });
+                        }
+                    })
+                    .catch((err) => console.error("Error fetching GitHub data:", err));
 
-                // Fetch LeetCode Data
-                const leetcodePromise = fetch(`https://leetcode-stats-api.herokuapp.com/${LEETCODE_USERNAME}`)
-                    .then(r => r.json())
-                    .then(data => {
-                        setLeetcodeStats({
-                            totalSolved: data.totalSolved || 0,
-                            ranking: data.ranking || 'N/A'
-                        } as any);
-                    });
+                // Fetch LeetCode Data (non-blocking if slow; updates state whenever ready)
+                const leetcodePromise = fetchLeetCodeProfile(LEETCODE_USERNAME)
+                    .then((stats) => {
+                        if (stats) {
+                            setLeetcodeStats(stats);
+                        }
+                    })
+                    .catch((err) => console.error("Error fetching LeetCode data:", err));
 
-                // Wait for minimum time (animation) + data fetching
-                // We race against a minimum timeout to ensure the logo animation is seen at least briefly
+                // Wait for minimum animation time + fast data fetches (cap wait at 3.5s so slow APIs don't block UI)
                 await Promise.all([
                     ...imagePromises,
-                    githubPromise,
-                    leetcodePromise,
+                    Promise.race([
+                        Promise.all([githubPromise, leetcodePromise]),
+                        new Promise(resolve => setTimeout(resolve, 3500))
+                    ]),
                     new Promise(resolve => setTimeout(resolve, 2000)) // Min 2s loading
                 ]);
             } catch (error) {

@@ -2,6 +2,30 @@
     "title": "Tech Stack",
     "skills": [
         {
+            "name": "ReactJS",
+            "icon": "FaReact"
+        },
+        {
+            "name": "ExpressJS",
+            "icon": "SiExpress"
+        },
+        {
+            "name": "NodeJS",
+            "icon": "FaNodeJs"
+        },
+        {
+            "name": "Spring Boot",
+            "icon": "SiSpringboot"
+        },
+        {
+            "name": "C",
+            "icon": "SiC"
+        },
+        {
+            "name": "Java",
+            "icon": "FaJava"
+        },
+        {
             "name": "HTML",
             "icon": "FaHtml5"
         },
@@ -14,60 +38,44 @@
             "icon": "FaJs"
         },
         {
-            "name": "React",
-            "icon": "FaReact"
+            "name": "VS Code",
+            "icon": "VscVscode"
         },
         {
-            "name": "Tailwind",
-            "icon": "SiTailwindcss"
-        },
-        {
-            "name": "IoT",
-            "icon": "FaMicrochip"
+            "name": "Git",
+            "icon": "FaGitAlt"
         },
         {
             "name": "GitHub",
             "icon": "FaGithub"
         },
         {
-            "name": "Blender",
-            "icon": "SiBlender"
+            "name": "Postman",
+            "icon": "SiPostman"
         },
         {
-            "name": "Illustrator",
-            "icon": "SiAdobeillustrator"
+            "name": "Netlify",
+            "icon": "SiNetlify"
         },
         {
-            "name": "Photoshop",
-            "icon": "SiAdobephotoshop"
+            "name": "Vercel",
+            "icon": "SiVercel"
         },
         {
-            "name": "Figma",
-            "icon": "SiFigma"
+            "name": "Render",
+            "icon": "SiRender"
         },
         {
-            "name": "VS Code",
-            "icon": "VscVscode"
+            "name": "MongoDB",
+            "icon": "SiMongodb"
         },
         {
-            "name": "Node.js",
-            "icon": "FaNodeJs"
+            "name": "MySQL",
+            "icon": "SiMysql"
         },
         {
-            "name": "Python",
-            "icon": "FaPython"
-        },
-        {
-            "name": "C",
-            "icon": "SiC"
-        },
-        {
-            "name": "C++",
-            "icon": "SiCplusplus"
-        },
-        {
-            "name": "Linux",
-            "icon": "FaLinux"
+            "name": "REST APIs",
+            "icon": "TbApi"
         }
     ]
 }

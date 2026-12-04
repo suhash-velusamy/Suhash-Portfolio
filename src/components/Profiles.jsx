@@ -2,16 +2,29 @@ import { useState, useEffect } from 'react';
 import { FaGithub, FaStar } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import profilesData from '../data/profiles.json';
+import LeetCodeHeatmap from './LeetCodeHeatmap';
+import { fetchLeetCodeProfile } from '../utils/leetcode';
 
 
 const GITHUB_USERNAME = 'suhash-velusamy';
 const LEETCODE_USERNAME = 'suhashvelusamy';
+
+// Pinned repos in desired display order
+const PINNED_REPOS = [
+    'tour-mate',
+    'SkillShare_hub',
+    'Perisense_Niral',
+    'LMS',
+    'XO_game',
+    'hand_cricket'
+];
 
 const Profiles = ({ githubData: propGithubData, leetcodeStats: propLeetcodeStats }) => {
     const [localGithubData, setLocalGithubData] = useState({ repos: [], stats: null });
     const [localLeetcodeStats, setLocalLeetcodeStats] = useState(null);
     const [loading, setLoading] = useState({ github: true, leetcode: true });
     const [showAllRepos, setShowAllRepos] = useState(false);
+    const [leetcardError, setLeetcardError] = useState(false);
 
     // Use props if available, otherwise local state
     const githubData = propGithubData || localGithubData;
@@ -40,9 +53,14 @@ const Profiles = ({ githubData: propGithubData, leetcodeStats: propLeetcodeStats
                         throw new Error("Invalid repos data format");
                     }
 
-                    const topRepos = repos
+                    // Sort repos: pinned repos first in specified order, then rest by stars
+                    const pinnedRepos = PINNED_REPOS
+                        .map(name => repos.find(r => r.name.toLowerCase() === name.toLowerCase()))
+                        .filter(Boolean);
+                    const otherRepos = repos
+                        .filter(r => !PINNED_REPOS.some(p => p.toLowerCase() === r.name.toLowerCase()))
                         .sort((a, b) => b.stargazers_count - a.stargazers_count);
-                    setLocalGithubData({ repos: topRepos, stats: user });
+                    setLocalGithubData({ repos: [...pinnedRepos, ...otherRepos], stats: user });
                     setLoading(p => ({ ...p, github: false }));
                 })
                 .catch((err) => {
@@ -52,13 +70,11 @@ const Profiles = ({ githubData: propGithubData, leetcodeStats: propLeetcodeStats
         }
 
         if (!propLeetcodeStats) {
-            fetch(`https://leetcode-stats-api.herokuapp.com/${LEETCODE_USERNAME}`)
-                .then(r => r.json())
-                .then(data => {
-                    setLocalLeetcodeStats({
-                        totalSolved: data.totalSolved || 0,
-                        ranking: data.ranking || 'N/A'
-                    });
+            fetchLeetCodeProfile(LEETCODE_USERNAME)
+                .then(stats => {
+                    if (stats) {
+                        setLocalLeetcodeStats(stats);
+                    }
                     setLoading(p => ({ ...p, leetcode: false }));
                 })
                 .catch(() => setLoading(p => ({ ...p, leetcode: false })));
@@ -189,33 +205,39 @@ const Profiles = ({ githubData: propGithubData, leetcodeStats: propLeetcodeStats
                                 </a>
                             </div>
 
-                            {!isLoading.leetcode && leetcodeStats && (
-                                <>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-                                        <div className="border-2 border-black p-3 text-center">
-                                            <p className="text-3xl font-bold">{leetcodeStats.totalSolved}</p>
-                                            <p className="text-xs opacity-60 uppercase">Total Solved</p>
-                                        </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                                <div className="border-2 border-black p-3 text-center">
+                                    <p className="text-3xl font-bold">
+                                        {leetcodeStats ? leetcodeStats.totalSolved : (isLoading.leetcode ? '...' : '—')}
+                                    </p>
+                                    <p className="text-xs opacity-60 uppercase">Total Solved</p>
+                                </div>
 
-                                        {leetcodeStats.ranking !== 'N/A' && (
-                                            <div className="border-2 border-black p-3 text-center">
-                                                <p className="text-3xl font-bold">
-                                                    {leetcodeStats.ranking.toLocaleString()}
-                                                </p>
-                                                <p className="text-xs opacity-60 uppercase">Global Rank</p>
-                                            </div>
-                                        )}
-                                    </div>
+                                <div className="border-2 border-black p-3 text-center">
+                                    <p className="text-3xl font-bold">
+                                        {leetcodeStats && leetcodeStats.ranking !== 'N/A'
+                                            ? leetcodeStats.ranking.toLocaleString()
+                                            : (isLoading.leetcode ? '...' : '—')}
+                                    </p>
+                                    <p className="text-xs opacity-60 uppercase">Global Rank</p>
+                                </div>
+                            </div>
 
-                                    <div className="border-2 border-black mt-3 p-3 bg-gray-50">
-                                        <img
-                                            src={`https://leetcard.jacoblin.cool/${LEETCODE_USERNAME}?theme=light&ext=heatmap`}
-                                            alt="LeetCode Heatmap"
-                                            className="w-full"
-                                        />
-                                    </div>
-                                </>
-                            )}
+                            <div className="border-2 border-black mt-3 p-3 bg-gray-50">
+                                {!leetcardError ? (
+                                    <img
+                                        src={`https://leetcard.jacoblin.cool/${LEETCODE_USERNAME}?theme=light&ext=heatmap`}
+                                        alt="LeetCode Heatmap"
+                                        className="w-full"
+                                        onError={() => setLeetcardError(true)}
+                                    />
+                                ) : (
+                                    <LeetCodeHeatmap
+                                        username={LEETCODE_USERNAME}
+                                        submissionCalendar={leetcodeStats?.submissionCalendar}
+                                    />
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>

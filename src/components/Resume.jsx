@@ -56,12 +56,22 @@ const Resume = () => {
                     </div>
 
                     {showPreview && (
-                        <div className="mt-8 border-2 border-black h-[500px] w-full animate-fadeIn hidden lg:block">
-                            <iframe
-                                src="/resume/resume.pdf"
-                                title="Resume Preview"
-                                className="w-full h-full"
-                            />
+                        <div className="mt-8 border-2 border-black animate-fadeIn hidden lg:block">
+                            <div style={{ position: 'relative', width: '100%', paddingBottom: '141.42%', height: 0, overflow: 'hidden' }}>
+                                <iframe
+                                    src="https://www.canva.com/design/DAGxeF3zjfM/yzV98Pcd2yj302dH2CbjTg/view?embed"
+                                    title="Resume Preview"
+                                    style={{
+                                        position: 'absolute',
+                                        width: '100%',
+                                        height: '100%',
+                                        top: 0,
+                                        left: 0,
+                                        border: 'none'
+                                    }}
+                                    allowFullScreen
+                                />
+                            </div>
                         </div>
                     )}
                 </div>
@@ -115,12 +125,22 @@ const Resume = () => {
 
                     {/* Mobile Preview (Shown below content on mobile) */}
                     {showPreview && (
-                        <div className="mt-8 border-2 border-black h-[400px] w-full animate-fadeIn lg:hidden">
-                            <iframe
-                                src="/resume/resume.pdf"
-                                title="Resume Preview"
-                                className="w-full h-full"
-                            />
+                        <div className="mt-8 border-2 border-black animate-fadeIn lg:hidden">
+                            <div style={{ position: 'relative', width: '100%', paddingBottom: '141.42%', height: 0, overflow: 'hidden' }}>
+                                <iframe
+                                    src="https://www.canva.com/design/DAGxeF3zjfM/yzV98Pcd2yj302dH2CbjTg/view?embed"
+                                    title="Resume Preview"
+                                    style={{
+                                        position: 'absolute',
+                                        width: '100%',
+                                        height: '100%',
+                                        top: 0,
+                                        left: 0,
+                                        border: 'none'
+                                    }}
+                                    allowFullScreen
+                                />
+                            </div>
                         </div>
                     )}
 
